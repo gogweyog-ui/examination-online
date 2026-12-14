@@ -1,16 +1,38 @@
 <!DOCTYPE html>
 <html>
-<head><title>Login - Online Exam</title></head>
+<head>
+<title>Alice Secondary School - Online Exam</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0}
+.header{background:#0b3d91;color:white;text-align:center;padding:25px 10px}
+.header img{width:110px;height:110px;border-radius:50%;background:white;padding:5px}
+.header h1{margin:10px 0 0;font-size:28px}
+.header p{margin:5px;color:#ffd700;font-weight:bold}
+.card{background:white;max-width:450px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1);text-align:center}
+.card h2{color:#0b3d91}
+input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#0b3d91;color:white;border:none;padding:13px 30px;border-radius:8px;font-size:17px;cursor:pointer;width:95%}
+button:hover{background:#08306e}
+.footer{text-align:center;color:#666;margin-top:20px;font-size:13px}
+</style>
+</head>
 <body>
-  <h1>Welcome to Online Examination System</h1>
-  <h2>Student Login</h2>
+<div class="header">
+  <img src="/static/logo.png" alt="Logo">
+  <h1>ALICE SECONDARY SCHOOL</h1>
+  <p>Knowledge is Power • Online Examination System</p>
+</div>
+<div class="card">
+  <h2>🎓 Student Login</h2>
+  <p>Welcome to Online Exam Portal</p>
   {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
   <form method="POST">
-    <label>Name:</label><br>
-    <input type="text" name="name" placeholder="Enter your full name" required><br><br>
-    <label>Email:</label><br>
-    <input type="email" name="email" placeholder="Enter your email" required><br><br>
-    <button type="submit">Login & Start Exam</button>
+    <input type="text" name="name" placeholder="Full Name - Jina Kamili" required><br>
+    <input type="email" name="email" placeholder="Email Address" required><br>
+    <button type="submit">Login & Start Exam →</button>
   </form>
+  <p style="font-size:13px;color:#888">20 Questions • 10 Minutes • One Attempt Only</p>
+</div>
+<div class="footer">© 2026 Alice Secondary School. All Rights Reserved.</div>
 </body>
 </html>
