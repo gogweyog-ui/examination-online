@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html>
-<head><title>Result</title></head>
+<head><title>Result - Alice Secondary School</title>
+<style>
+body{font-family:Arial;background:#eef2f7;text-align:center;margin:0}
+.header{background:#0b3d91;color:white;padding:25px}
+.header img{width:90px;height:90px;border-radius:50%;background:white;padding:5px}
+.card{background:white;max-width:450px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+.big{font-size:60px;color:#0b3d91;margin:10px}
+a{display:inline-block;background:#0b3d91;color:white;padding:12px 25px;border-radius:8px;text-decoration:none;margin-top:15px}
+</style></head>
 <body>
-{% if already_done %}
-<div style="background:#fff3cd; padding:15px; border:1px solid gold; text-align:center;">
-  <b>⚠️ You have already completed this exam!</b><br>
-  You cannot take it again. Here is your previous result:
+<div class="header"><img src="/static/logo.png"><h2>ALICE SECONDARY SCHOOL</h2></div>
+<div class="card">
+<h2>🎓 Exam Result</h2>
+<p>Hello, <b>{{ name }}</b></p>
+<div class="big">{{ score }} / {{ total }}</div>
+<p>Percentage: <b>{{ percentage }}%</b></p>
+<p>Grade: <b style="font-size:30px;color:#0b3d91">{{ grade }}</b></p>
+{% if already_done %}<p style="color:orange">You already completed this exam.</p>{% endif %}
+<a href="/logout">Logout</a>
 </div>
-{% endif %}
-
-<h1>Your Result, {{ name }}</h1>
-<h2>You scored {{ score }} out of {{ total }}</h2>
-<h2>{{ percentage }}% - Grade {{ grade }}</h2>
-
-{% if grade == 'F' %}
-<p>Keep practicing, you can do better!</p>
-{% endif %}
-
-<br>
-<a href="{{ url_for('logout') }}">Logout & Login as another student</a>
 </body>
 </html>

@@ -1,71 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Exam</title>
-  <style>
-    #timer {
-      position: fixed;
-      top: 10px;
-      right: 20px;
-      background: #222;
-      color: white;
-      padding: 10px 20px;
-      font-size: 22px;
-      font-weight: bold;
-      border-radius: 8px;
-    }
-    #timer.warning {
-      background: red;
-    }
-  </style>
+<title>Exam - Alice Secondary School</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0}
+.header{background:#0b3d91;color:white;padding:15px 20px;display:flex;align-items:center;gap:15px}
+.header img{width:55px;height:55px;border-radius:50%;background:white;padding:3px}
+.header h2{margin:0;font-size:20px}
+.header p{margin:0;color:#ffd700;font-size:13px}
+.container{max-width:750px;margin:20px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.08)}
+.q{margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid #eee}
+.q b{color:#0b3d91}
+label{display:block;padding:10px;margin:6px 0;background:#f5f7fa;border-radius:8px;cursor:pointer}
+label:hover{background:#e3ecff}
+button{background:#0b3d91;color:white;border:none;padding:14px 35px;border-radius:8px;font-size:17px;cursor:pointer;width:100%}
+</style>
 </head>
 <body>
-  <div id="timer">Time Left: 10:00</div>
-
-  <h1>Exam - Welcome {{ name }}</h1>
-  <a href="/logout">Logout</a>
-  <hr>
-
-  <form id="examForm" action="/submit" method="POST">
-    {% for q in questions %}
-      <div style="margin-bottom: 20px;">
-        <p><strong>Q{{ loop.index }}. {{ q.text }}</strong> <small>({{ q.subject }})</small></p>
-        {% for opt in q.options %}
-          <label>
-            <input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}">
-            {{ opt.text }}
-          </label><br>
-        {% endfor %}
-      </div>
-    {% endfor %}
-    <button type="submit">Submit Exam</button>
-  </form>
-
-  <script>
-    let timeLeft = 10 * 60; // 10 minutes in seconds
-    let timerDisplay = document.getElementById('timer');
-    let form = document.getElementById('examForm');
-
-    function updateTimer() {
-      let minutes = Math.floor(timeLeft / 60);
-      let seconds = timeLeft % 60;
-      if (seconds < 10) seconds = '0' + seconds;
-      timerDisplay.textContent = 'Time Left: ' + minutes + ':' + seconds;
-
-      if (timeLeft <= 60) {
-        timerDisplay.classList.add('warning');
-      }
-
-      if (timeLeft <= 0) {
-        alert('Time is up! Submitting your exam...');
-        form.submit();
-        return;
-      }
-      timeLeft--;
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  </script>
+<div class="header">
+  <img src="/static/logo.png">
+  <div><h2>ALICE SECONDARY SCHOOL</h2><p>Online Examination - Answer All Questions</p></div>
+</div>
+<div class="container">
+<form method="POST" action="/submit">
+{% for q in questions %}
+<div class="q">
+<b>Q{{ loop.index }}. [{{ q.subject }}] {{ q.text }}</b>
+{% for opt in q.options %}
+<label><input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}" required> {{ opt.text }}</label>
+{% endfor %}
+</div>
+{% endfor %}
+<button type="submit">Submit Exam ✅</button>
+</form>
+</div>
 </body>
 </html>
