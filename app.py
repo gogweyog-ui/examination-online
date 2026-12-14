@@ -1,3 +1,7 @@
+from openpyxl import Workbook
+from io import BytesIO
+from flask import send_file
+
 from flask import Flask, render_template, request, redirect, url_for, session
 from config import Config
 from models import db, Question, Option, Student, Attempt, StudentAnswer
@@ -126,6 +130,47 @@ with app.app_context():
             for opt_text, is_correct in options:
                 db.session.add(Option(text=opt_text, is_correct=is_correct, question_id=q.id))
         db.session.commit()
+
+@app.route('/admin/download_excel')
+def download_excel():
+    if not session.get('admin'):
+        return redirect('/admin/login')
+    
+    conn = get_db()
+    rows = conn.execute('SELECT name, email, score, total, percentage, grade, timestamp FROM attempts ORDER BY timestamp DESC').fetchall()
+    conn.close()
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Alice Exam Report"
+    
+    # Header
+    ws.append(["Alice Secondary School - Exam Report"])
+    ws.append([])
+    ws.append(["Name", "Email", "Score", "Total", "Percentage (%)", "Grade", "Date"])
+    
+    for r in rows:
+        ws.append([r[0], r[1], r[2], r[3], r[4], r[5], r[6]])
+    
+    # Weka upana mzuri
+    ws.column_dimensions['A'].width = 25
+    ws.column_dimensions['B'].width = 30
+    ws.column_dimensions['C'].width = 10
+    ws.column_dimensions['D'].width = 10
+    ws.column_dimensions['E'].width = 15
+    ws.column_dimensions['F'].width = 10
+    ws.column_dimensions['G'].width = 22
+
+    output = BytesIO()
+    wb.save(output)
+    output.seek(0)
+    
+    return send_file(output, as_attachment=True, download_name="Alice_Exam_Report.xlsx", mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+
+
+
+
 
 
 if __name__ == '__main__':
