@@ -33,7 +33,7 @@ class Attempt(db.Model):
 
 class StudentAnswer(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    attempt_id = db.Column(db.Integer, db.ForeignKey('attempt.id'))
+    attempt_id = db.Column(db.Integer, db.ForeignKey('attempts.id'))
     question_id = db.Column(db.Integer, db.ForeignKey('question.id'))
     selected_option_id = db.Column(db.Integer, db.ForeignKey('option.id'))
     is_correct = db.Column(db.Boolean, default=False)
