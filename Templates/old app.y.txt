@@ -1,0 +1,60 @@
+from flask import Flask, render_template, request, redirect, url_for, session
+from config import Config
+from models import db, Question, Option, Student, Attempt, StudentAnswer
+
+app = Flask(__name__)
+app.config.from_object(Config)
+app.secret_key = 'alice-secret-key-123'  # needed for login session
+db.init_app(app)
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        email = request.form.get('email')
+
+        if not name or not email:
+            return render_template('index.html', error="Please enter name and email")
+
+        student = Student.query.filter_by(email=email).first()
+        if not student:
+            student = Student(full_name=name, email=email)
+            db.session.add(student)
+            db.session.commit()
+        
+        session['student_id'] = student.id
+        session['student_name'] = student.full_name
+        return redirect(url_for('exam'))
+
+    return render_template('index.html')
+
+@app.route('/exam')
+def exam():
+    if 'student_id' not in session:
+        return redirect(url_for('index'))
+    questions = Question.query.all()
+    return render_template('exam.html', questions=questions, name=session.get('student_name'))
+
+@app.route('/submit', methods=['POST'])
+def submit():
+    if 'student_id' not in session:
+        return redirect(url_for('index'))
+    score = 0
+    total = 0
+    questions = Question.query.all()
+    for q in questions:
+        total += 1
+        selected_id = request.form.get(f'question_{q.id}')
+        if selected_id:
+            option = Option.query.get(int(selected_id))
+            if option and option.is_correct:
+                score += 1
+    return render_template('result.html', score=score, total=total, name=session.get('full_name '))
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('index'))
+
+if __name__ == '__main__':
+    app.run(debug=True)

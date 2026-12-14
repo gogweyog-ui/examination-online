@@ -1,0 +1,9 @@
+from flask import Flask, render_template, requestfrom models import db, Question, Option, Studentfrom models import Attempt, StudentAnswerfrom config import Configapp = Flask(__name__)app.config.from_object(Config)db.init_app(app)with app.app_context():    db.create_all()@app.route("/")def home():    return render_template("index.html")@app.route("/exam")def exam():    questions = Question.query.all()    return render_template(        "exam.html",        questions=questions    )@app.route("/submit", methods=["POST"])def submit():    student_id = 1  # Sample student for initial testing
+
+from flask import Flask, render_template, requestfrom models import db, Question, Option, Studentfrom models import Attempt, StudentAnswerfrom config import Configapp = Flask(__name__)app.config.from_object(Config)db.init_app(app)with app.app_context():    db.create_all()@app.route("/")def home():    return render_template("index.html")@app.route("/exam")def exam():    questions = Question.query.all()    return render_template(        "exam.html",        questions=questions    )@app.route("/submit", methods=["POST"])def submit():    student_id = 1  # Sample student for initial testing
+
+
+nitial testing
+
+
+from flask import Flask, render_template, requestfrom models import db, Question, Option, Studentfrom models import Attempt, StudentAnswerfrom config import Configapp = Flask(__name__)app.config.from_object(Config)db.init_app(app)with app.app_context():    db.create_all()@app.route("/")def home():    return render_template("index.html")@app.route("/exam")def exam():    questions = Question.query.all()    return render_template(        "exam.html",        questions=questions    )@app.route("/submit", methods=["POST"])def submit():    student_id = 1  # Sample student for initial testing

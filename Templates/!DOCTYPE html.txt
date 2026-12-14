@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Examination Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>EXAMINATION RESULTS</h1>
+
+    <h2>Your Score: {{ score }} / {{ total }}</h2>
+
+    <h2>Percentage: {{ "%.2f"|format(percentage) }}%</h2>
+
+    <hr>
+
+    <h2>Answer Feedback</h2>
+
+    {% for item in feedback %}
+
+    <div class="question">
+
+        <h3>{{ item.question }}</h3>
+
+        <p>
+            Your Answer: {{ item.selected }}
+        </p>
+
+        <p>
+            Correct Answer: {{ item.correct }}
+        </p>
+
+        {% if item.is_correct %}
+
+            <p style="color:green;">
+                CORRECT!
+            </p>
+
+        {% else %}
+
+            <p style="color:red;">
+                INCORRECT!
+            </p>
+
+        {% endif %}
+
+        <p>Marks: {{ item.marks }}</p>
+
+    </div>
+
+    {% endfor %}
+
+    <a href="/" class="btn">Home</a>
+
+</div>
+
+</body>
+
+</html>

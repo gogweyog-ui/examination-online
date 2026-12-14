@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Results</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+    h1 { text-align: center; }
+    table { width: 100%; background: white; border-collapse: collapse; }
+    th { background: #2c3e50; color: white; padding: 12px; text-align: left; }
+    td { padding: 12px; border-bottom: 2px solid #ddd; }
+    tr:hover { background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <h1>Exam Results</h1>
+  <table>
+    <tr>
+      <th>Student</th>
+      <th>Email</th>
+      <th>Score</th>
+      <th>Percentage</th>
+      <th>Grade</th>
+      <th>Date</th>
+    </tr>
+    {% for a in attempts %}
+    <tr>
+      <td>{{ a.student.full_name }}</td>
+      <td>{{ a.student.email }}</td>
+      <td><strong>{{ a.score }} / {{ a.total }}</strong></td>
+      <td>{{ ((a.score / a.total * 100) | round(1)) if a.total else 0 }}%</td>
+      <td>
+        {% set pct = (a.score / a.total * 100) if a.total else 0 %}
+        {% if pct >= 80 %}A
+        {% elif pct >= 70 %}B
+        {% elif pct >= 60 %}C
+        {% elif pct >= 50 %}D
+        {% else %}F
+        {% endif %}
+      </td>
+      <td>{{ a.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br>
+  <a href="/logout">Logout</a>
+</body>
+</html>

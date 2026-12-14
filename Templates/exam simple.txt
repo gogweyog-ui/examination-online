@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Exam</title></head>
+<body>
+  <h1>Exam - Welcome {{ name }}</h1>
+  <a href="/logout">Logout</a>
+  <form action="/submit" method="POST">
+    {% for q in questions %}
+      <h3>{{ q.text }} ({{ q.subject }} - {{ q.marks }} mark)</h3>
+      {% for opt in q.options %}
+        <label>
+          <input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}">
+          {{ opt.text }}
+        </label><br>
+      {% endfor %}
+      <hr>
+    {% endfor %}
+    <button type="submit">Submit Exam</button>
+  </form>
+</body>
+</html>

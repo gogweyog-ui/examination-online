@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exam</title>
+  <style>
+    #timer {
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      background: #222;
+      color: white;
+      padding: 10px 20px;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+    #timer.warning {
+      background: red;
+    }
+  </style>
+</head>
+<body>
+  <div id="timer">Time Left: 10:00</div>
+
+  <h1>Exam - Welcome {{ name }}</h1>
+  <a href="/logout">Logout</a>
+  <hr>
+
+  <form id="examForm" action="/submit" method="POST">
+    {% for q in questions %}
+      <div style="margin-bottom: 20px;">
+        <p><strong>Q{{ loop.index }}. {{ q.text }}</strong> <small>({{ q.subject }})</small></p>
+        {% for opt in q.options %}
+          <label>
+            <input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}">
+            {{ opt.text }}
+          </label><br>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit">Submit Exam</button>
+  </form>
+
+  <script>
+    let timeLeft = 10 * 60; // 10 minutes in seconds
+    let timerDisplay = document.getElementById('timer');
+    let form = document.getElementById('examForm');
+
+    function updateTimer() {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      if (seconds < 10) seconds = '0' + seconds;
+      timerDisplay.textContent = 'Time Left: ' + minutes + ':' + seconds;
+
+      if (timeLeft <= 60) {
+        timerDisplay.classList.add('warning');
+      }
+
+      if (timeLeft <= 0) {
+        alert('Time is up! Submitting your exam...');
+        form.submit();
+        return;
+      }
+      timeLeft--;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
